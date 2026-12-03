@@ -8,6 +8,10 @@
 .banner,.reconnect{position:absolute;z-index:3;left:50%;translate:-50% 0;width:min(90%,390px);text-align:center;background:#20294a;border:1px solid #a191f4;border-radius:21px;padding:19px;box-shadow:0 9px 0 #110f2c,0 16px 45px #080a227a}.banner{top:23%;display:grid;gap:12px;animation:arrive .22s ease-out}.reconnect{z-index:4;top:calc(max(10px,env(safe-area-inset-top)) + 62px);font-size:.86rem;pointer-events:none}.xo{display:grid;place-content:center;gap:16px;padding:60px 15px 18px;background:radial-gradient(ellipse at center,#523887,#1c2145 65%,#121730)}.board{display:grid;grid-template-columns:repeat(3,min(24vw,105px));gap:10px}.cell{aspect-ratio:1;font-size:clamp(24px,9vw,54px);min-height:0;padding:0;border-radius:19px;background:#282f59;box-shadow:0 5px 0 #111732}.cell.x,.cell.o{opacity:1}.cell.x{color:var(--cyan);background:#193e57}.cell.o{color:var(--pink);background:#542e5b}@keyframes arrive{from{opacity:0;transform:translateY(8px) scale(.97)}}
 @media(max-width:760px){.lobby-layout{grid-template-columns:1fr}.hero{min-height:185px}.modes{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:465px){.modes{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.hero{padding:19px;min-height:170px}.hero-copy{width:57%}.hero canvas{width:65%}.panel{padding:12px}.wrap{padding-top:12px}}@media(max-height:480px){.pad{--key:42px}.action{width:65px}.board{grid-template-columns:repeat(3,min(16vh,76px))}.controls{bottom:max(8px,env(safe-area-inset-bottom))}.banner{top:18%;padding:12px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .mode canvas{width:calc(100% - 12px);margin:6px auto 0;border-radius:8px;clip-path:polygon(0 0,100% 0,96% 100%,4% 100%)}.mode-copy{text-align:center}.mode{background:linear-gradient(#322759,#252b4b)}
+
+#game[data-arena="control"] .hud{background:#18201cec;border-color:#a3aa7a;color:#f4efcd;font-variant-numeric:tabular-nums}
+#game[data-arena="control"] .ctrl:not(.action){background:#222d26ec;border-color:#b8c39a}
+#game[data-arena="control"] .action{background:#d8b768;border-color:#ffe8a0;color:#292619;box-shadow:0 5px 0 #786238}
 </style></head><body><main id="lobby" class="wrap"><header class="hero"><div class="hero-copy"><h1>PARTY <span>ARENA</span></h1><p>Do‘sting bilan onlayn bellash yoki bot bilan mashq qil.</p></div><canvas data-art="hero" aria-hidden="true"></canvas></header><div class="lobby-layout"><section class="panel"><h2>Onlayn xona</h2><div class="legend"><span class="blue">● 1-o‘yinchi</span><span class="pink">● 2-o‘yinchi</span></div><label class="note" for="relayServer">Sinov serveri (faqat xona yaratuvchi tanlaydi)</label><select id="relayServer" style="background:#151c36;color:white;border:1px solid #505b83;border-radius:12px;padding:10px;font:inherit"><option value="E">Server 1 • EMQX</option><option value="H">Server 2 • HiveMQ</option></select><button id="host" class="primary">＋ Xona yaratish</button><div class="join"><input id="joinCode" maxlength="10" autocapitalize="characters" spellcheck="false" placeholder="XONA KODI" autocomplete="off" aria-label="Xona kodi"><button id="join">Qo‘shilish</button></div><div id="room" class="hidden"><span class="note">Do‘stingga shu kodni yubor:</span><div class="code" id="code"></div><button id="copy" class="copy">Kodni nusxalash</button></div><div id="status" class="status" role="status">Xona yarating yoki do‘stingiz kodini kiriting.</div><button id="leave" class="hidden">Xonadan chiqish</button><button id="practice">Yakka mashq • bot bilan</button><details id="manual"><summary style="cursor:pointer;color:#b4caff">Qo‘shimcha ulanish usuli</summary><p class="note">Birinchi o‘yinchi taklif yaratadi va to‘liq matnni do‘stiga yuboradi. Do‘sti taklifni joylaydi, javob yaratadi va uni qaytarib yuboradi. Birinchi o‘yinchi javobni joylab ulaydi. Internet kerak; ayrim tarmoqlar bevosita ulanishga ruxsat bermasligi mumkin.</p><button id="offer" style="margin:7px 0">1. Taklif yaratish</button><textarea id="signalIn" rows="3" placeholder="Do‘stingiz yuborgan taklif yoki javob" style="width:100%;background:#151c36;color:white;border-radius:10px;padding:8px"></textarea><button id="answer" style="margin:7px 0">2. Taklifdan javob yaratish</button> <button id="accept" style="margin:7px 0">3. Javobni ulash</button><textarea id="signalOut" readonly rows="3" placeholder="Yuboriladigan matn shu yerda chiqadi" style="width:100%;background:#151c36;color:white;border-radius:10px;padding:8px"></textarea><button id="copySignal">Matnni nusxalash</button><div id="manualStatus" class="note"></div></details></section><section class="panel"><h2>O‘yin tanlash</h2><p id="hint">Online o‘ynash uchun avval do‘stingiz ulansin.</p><button id="cup" class="primary cup">Kubok · 5 o‘yin</button><div class="modes"><button class="mode" data-mode="soccer"><canvas data-art="soccer" aria-hidden="true"></canvas><span class="mode-copy">Futbol<small>5 golgacha</small></span></button><button class="mode" data-mode="tanks"><canvas data-art="tanks" aria-hidden="true"></canvas><span class="mode-copy">Tanklar<small>3 raund yut</small></span></button><button class="mode" data-mode="rally"><canvas data-art="rally" aria-hidden="true"></canvas><span class="mode-copy">Micro Rally<small>Nitro va tezlik</small></span></button><button class="mode" data-mode="paint"><canvas data-art="paint" aria-hidden="true"></canvas><span class="mode-copy">Ranglar jangi<small>25 soniyada maydonni bo‘ya</small></span></button><button class="mode" data-mode="volley"><canvas data-art="volley" aria-hidden="true"></canvas><span class="mode-copy">Havo xokkeyi<small>5 ochkogacha</small></span></button><button class="mode" data-mode="sumo"><canvas data-art="sumo" aria-hidden="true"></canvas><span class="mode-copy">Stickman Sumo<small>Raqibni arenadan chiqar</small></span></button><button class="mode" data-mode="runner"><canvas data-art="runner" aria-hidden="true"></canvas><span class="mode-copy">To‘siqli poyga<small>Sakra va marraga yet</small></span></button><button class="mode" data-mode="temple"><canvas data-art="temple" aria-hidden="true"></canvas><span class="mode-copy">Juftlik sarguzashti<small>3 darvoza va xazina</small></span></button><button class="mode" data-mode="control"><canvas data-art="control" aria-hidden="true"></canvas><span class="mode-copy">Baza egallash<small>Uchta nuqta uchun yakka yoki onlayn duel</small></span></button><button class="mode" data-mode="xo"><canvas data-art="xo" aria-hidden="true"></canvas><span class="mode-copy">XO<small>Uchtasini ketma-ket qo‘y</small></span></button></div></section></div><p class="note">Xona kodi saqlanadi: Telegramdan qaytganda avtomatik qayta ulanadi. Umumiy sinov serveri; shaxsiy ma’lumot yubormang. PC: WASD / strelkalar, Space. Telefon: ekrandagi tugmalar.</p></main><section id="game" class="hidden"><div id="world"></div><div id="xo" class="xo hidden"><div id="board" class="board"></div><div id="xoText" style="text-align:center;font-weight:800"></div></div><div class="top"><button id="back">‹ Menyu</button><div class="hud" id="hud"></div></div><div id="controls" class="controls"><div class="pad"><button class="ctrl up" data-key="up" aria-label="Yuqoriga">▲</button><button class="ctrl left" data-key="left" aria-label="Chapga">◀</button><button class="ctrl down" data-key="down" aria-label="Pastga">▼</button><button class="ctrl right" data-key="right" aria-label="O‘ngga">▶</button></div><button class="ctrl action" data-key="act" id="action">SAKRA</button></div><div id="reconnect" class="reconnect hidden" role="status"></div><div id="banner" class="banner hidden"><h2 id="result"></h2><button id="again" class="primary">Qayta o‘ynash</button><button id="menu">Menyuga qaytish</button></div></section>
 <script async src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"></script><script>
 'use strict';const $=id=>document.getElementById(id), modes=['adventure','xo','race','party'], names={adventure:'Sarguzasht',xo:'XO',race:'Poyga',party:'Stick Party'};let rtc=null,peer=null,conn=null,host=false,practice=false,slot=0,state=null,attempt=0,renderer=null,scene=null,camera=null,avatars=[],objects=[],built=null,local={up:false,down:false,left:false,right:false,act:false},remote={...local},lastSend=0,lastFrame=0,botAt=0;const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));const rand=(a,b)=>a+Math.random()*(b-a);function status(t){$('status').textContent=t}function enable(){let ready=practice||(conn&&conn.open);document.querySelectorAll('.mode').forEach(b=>b.disabled=!(ready&&(host||practice))&&!!(peer||rtc||conn));$('hint').textContent=practice?'Mashq rejimi: ikkinchi o‘yinchi bot.':ready?(host?'O‘yinni tanlang. Do‘stingiz avtomatik qo‘shiladi.':'Xona egasi o‘yinni tanlaydi.'):'O‘yinni bosib bot bilan mashq qiling yoki online xona yarating.';$('host').disabled=!!peer||!!rtc||practice;$('join').disabled=!!peer||!!rtc||practice;$('practice').disabled=!!peer||!!rtc||practice;$('leave').classList.toggle('hidden',!peer&&!rtc&&!practice)}function send(m){if(conn&&conn.open)try{conn.send(m)}catch(e){}}function clearKeys(){for(let k in local)local[k]=false;for(let k in remote)remote[k]=false;send({t:'input',v:local});document.querySelectorAll('.ctrl.pressed').forEach(b=>b.classList.remove('pressed'))}function disconnect(msg){attempt++;let p=peer,c=conn,r=rtc;rtc=null;peer=null;conn=null;if(r)try{r.close()}catch(e){}if(c)try{c.close()}catch(e){}if(p)try{p.destroy()}catch(e){}practice=false;host=false;slot=0;state=null;showLobby();$('room').classList.add('hidden');status(msg||'Xonadan chiqdingiz.');enable()}function makeCode(){let s='',abc='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';for(let i=0;i<8;i++)s+=abc[Math.floor(Math.random()*abc.length)];return s}function setupPeer(isHost){if(!window.Peer){status('Xona xizmati hali yuklanmagan yoki bloklangan. Internetni tekshiring yoki zaxira ulanishni tanlang.');$('manual').open=true;return}host=isHost;practice=false;slot=host?0:1;let code=host?makeCode():$('joinCode').value.trim().toUpperCase();if(!/^[A-Z2-9]{8}$/.test(code)){status('8 belgili xona kodini kiriting.');return}let a=++attempt;status('Ulanmoqda…');try{peer=host?new Peer('partyduo-'+code):new Peer()}catch(e){disconnect('Ulanish yaratilmadi.');return}enable();let p=peer;p.on('open',()=>{if(a!==attempt)return;if(host){$('room').classList.remove('hidden');$('code').textContent=code;status('Do‘stingizni kutyapmiz…')}else bind(p.connect('partyduo-'+code,{reliable:true,serialization:'json'}),a)});p.on('connection',c=>{if(a!==attempt||!host||conn){c.close();return}bind(c,a)});p.on('error',e=>{if(a===attempt){disconnect('Ulanish xatosi: '+(e.type==='peer-unavailable'?'xona topilmadi.':(e.type||'internetni tekshiring.')));$('manual').open=true}});setTimeout(()=>{if(a===attempt&&peer&&(!peer.open||(!host&&!(conn&&conn.open))))disconnect('Ulanish vaqti tugadi. Qayta urinib ko‘ring.')},18000)}function bind(c,a){conn=c;c.on('open',()=>{if(a!==attempt||conn!==c)return;status('Do‘stingiz ulandi!');enable();if(host)send(state?{t:'state',s:state}:{t:'lobby'})});c.on('data',m=>{if(a!==attempt||conn!==c||!m||typeof m!=='object')return;if(host){if(m.t==='input'&&m.v)for(let k in remote)remote[k]=m.v[k]===true;if(m.t==='move')moveXO(1,m.i);if(m.t==='lobby'){state=null;showLobby();send({t:'lobby'})}}else{if(m.t==='state'&&m.s&&modes.includes(m.s.mode)){let fresh=!state||state.id!==m.s.id;state=m.s;if(fresh)openGame();updateUI()}if(m.t==='lobby'){state=null;showLobby()}}});c.on('close',()=>{if(a===attempt&&conn===c){if(host){conn=null;state=null;showLobby();status('Do‘stingiz chiqdi. Xona ochiq.');enable()}else disconnect('Xona egasi bilan aloqa uzildi.')}});c.on('error',()=>{if(a===attempt&&conn===c)disconnect('Aloqa xatosi. Qayta ulaning.')})} 
@@ -178,7 +182,7 @@ function arenaTick(dt){let s=state;if(!s||s.result)return;if(s.count>0){s.count=
  if(m==='volley'&&Math.hypot(b.vx,b.vz)<1.2){b.vx=3.2;b.vz=2.4}
  }}
 tick=function(dt){if(state&&isArena(state.mode))arenaTick(dt);else oldTick(dt)};
-openGame=function(){oldOpen();$('again').textContent='Qayta o‘ynash';if(state&&isArena(state.mode)){$('action').textContent=({soccer:'TEP',tanks:'OT',rally:'NITRO',paint:'BO‘YA',volley:'UR',sumo:'TURT',runner:'SAKRA',temple:'SAKRA',control:'TEZLAN'})[state.mode];$('again').textContent=state.cup&&state.cup.index<state.cup.order.length-1?'Keyingi o‘yin':'Qayta o‘ynash'}};
+openGame=function(){$('game').dataset.arena=state.mode;oldOpen();$('again').textContent='Qayta o‘ynash';if(state&&isArena(state.mode)){$('action').textContent=({soccer:'TEP',tanks:'OT',rally:'NITRO',paint:'BO‘YA',volley:'UR',sumo:'TURT',runner:'SAKRA',temple:'SAKRA',control:'TEZLAN'})[state.mode];$('again').textContent=state.cup&&state.cup.index<state.cup.order.length-1?'Keyingi o‘yin':'Qayta o‘ynash'}};
 updateUI=function(){if(!state||!isArena(state.mode)){oldUI();return}let s=state,p=s.players,m=s.mode,extra=s.count>0?' • '+Math.ceil(s.count)+'…':'';
  let line=m==='control'?Math.floor(p[0].score+1e-6)+' : '+Math.floor(p[1].score+1e-6)+' • '+Math.max(0,Math.ceil(s.limit-s.time))+'s':m==='rally'||m==='runner'?Math.floor(p[slot].dist/s.finish*100)+'%'+(m==='rally'?' • Nitro '+Math.floor(p[slot].energy)+'%':''):m==='temple'?'Darvoza '+s.stage+'/3 • 💎 '+(p[0].score+p[1].score)+'/6':m==='paint'?p[0].score+' : '+p[1].score+' • '+Math.max(0,Math.ceil(s.limit-s.time))+'s':p[0].score+' : '+p[1].score+(m==='tanks'?' • ❤ '+p[slot].hp:'');
  $('hud').textContent=arenaNames[m]+extra+'\n'+line+(s.cup?' • Kubok '+(s.cup.index+1)+'/'+s.cup.order.length:'');$('banner').classList.toggle('hidden',!s.result);$('result').textContent=s.result;$('again').classList.toggle('hidden',!host)};
@@ -190,7 +194,7 @@ const looks={
  tanks:['#55314c','#c46545','#ffd490'],rally:['#362482','#a951b1','#ffd46c'],
  paint:['#492b3b','#a35744','#ffcf8a'],volley:['#164880','#268fbc','#b8faff'],
  sumo:['#712b59','#d8645b','#ffe19a'],runner:['#1b536e','#29a48b','#ccffae'],
- control:['#312355','#5d56ae','#d1caff'],temple:['#153755','#21776b','#f8dc82'],xo:['#302464','#7651ad','#e2b9ff']
+ control:['#242d27','#65714c','#e2ce8a'],temple:['#153755','#21776b','#f8dc82'],xo:['#302464','#7651ad','#e2b9ff']
 };
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
 function tile(g,x,y,w,h,r,color){
@@ -245,6 +249,17 @@ function formula(g,x,y,s,angle,i){
   tile(g,-ww/2,wy,ww,.16,.04,'#592743');tile(g,-ww/2,wy-.035,ww,.103,.033,trim);
   line(g,'#ffead4',.026,[[-ww*.43,wy],[ww*.43,wy]]);
  }
+ g.restore();
+}
+function operator(g,x,y,u,i,walk,lean){
+ stick(g,x,y,u,i,walk,lean);
+ g.save();g.translate(x,y);g.scale(u,u);g.rotate(lean);
+ const color=i?'#f19490':'#79d9db';
+ shape(g,'#272d27',[[-.29,-.79],[-.29,-.92],[-.19,-1.04],[.13,-1.08],[.26,-.98],[.32,-.83]]);
+ tile(g,-.33,-.85,.66,.078,.034,'#4b5843');
+ tile(g,-.19,-.97,.38,.046,.021,color);
+ tile(g,-.16,-.53,.32,.19,.04,'#30382d');
+ tile(g,-.115,-.48,.23,.058,.012,color);
  g.restore();
 }
 function tankArt(g,x,y,u,angle,color){
@@ -306,12 +321,19 @@ function cardArt(canvas,mode){
   for(const x of [84,173]){tile(g,x,88,39,9,3,'#24374b');tile(g,x,75,39,13,4,'#ffb86c');}
   stick(g,113,75,58,0,.15,.28);stick(g,155,102,44,1,-.14,.24);
  }else if(mode==='control'){
-  tile(g,26,24,208,86,15,'#2b2856');
-  line(g,'#7e78ba',3,[[70,54],[130,83],[190,54]]);
-  for(const [x,y,c] of [[70,54,'#52dce9'],[130,83,'#ffda85'],[190,54,'#ff82b0']]){
-   dot(g,x,y,20,c);dot(g,x,y,15,'#333060');diamond(g,x,y,7,9,c);
+  shape(g,'#887957',[[22,99],[57,27],[215,27],[241,99],[232,113],[30,113]]);
+  shape(g,'#a99a72',[[22,99],[57,27],[215,27],[241,99]]);
+  for(let i=0;i<5;i++)line(g,'#756748',2,[[42-i*4,40+i*11],[223+i*3,40+i*11]]);
+  for(let i=0;i<6;i++)line(g,'#756748',2,[[62+i*29,28],[45+i*34,98]]);
+  for(const [x,y,w] of [[50,49,25],[189,63,31],[143,37,30]]){
+   tile(g,x,y,w,10,2,'#4e4937');tile(g,x,y-6,w,9,2,'#b6ac89');
+   line(g,'#eee0b4',1,[[x+2,y-5],[x+w-2,y-5]]);
   }
-  stick(g,53,103,43,0,.08,.18);stick(g,208,105,43,1,-.07,-.19);
+  for(const [x,y,label,c] of [[83,56,'A','#56dcea'],[130,83,'B','#ffe0a0'],[180,54,'C','#ff9bac']]){
+   dot(g,x,y,14,'#232c28');dot(g,x,y,12,c);dot(g,x,y,10,'#2f382d');
+   g.fillStyle=c;g.font='900 12px system-ui';g.textAlign='center';g.textBaseline='middle';g.fillText(label,x,y);
+  }
+  operator(g,54,106,38,0,.08,.13);operator(g,207,109,41,1,-.07,-.14);
  }else if(mode==='temple'){
   for(const x of [51,169]){tile(g,x,36,40,71,6,'#204656');tile(g,x+3,39,33,64,5,'#779a7f');}
   tile(g,47,25,166,17,6,'#a3b68a');tile(g,46,103,170,9,5,'#476d67');diamond(g,130,66,23,28,'#ffc85e');diamond(g,130,62,12,18,'#fff1ba');
@@ -353,7 +375,7 @@ function arenaDraw(){let s=state;if(!s||!isArena(s.mode)||!ctx)return;let W=inne
  if(track){for(let n=Math.floor((base-12)/2)*2;n<base+23;n+=2){rect(0,n,17.5,2,n%4?'#425990':'#496a9e');rect(0,n,10.4,2,n%4?'#303752':'#343a57');for(let x of [-1.7,1.7])rect(x,n,.11,1.15,'#fff0bd');for(let x of [-5.4,5.4])rect(x,n,.37,2,n%4?'#fff1dd':'#ef5270')}for(let o of s.obstacles)if(Math.abs(o.z-base)<23)object(o.x,o.z,o.w,o.d,'#e89a37');for(let it of s.items)if(Math.abs(it.z-base)<23){rect(it.x,it.z,1.6,1.1,'#26d8b5');text('»',X(it.x),Z(it.z),scale*.8)}if(Math.abs(s.finish-base)<20)for(let row=0;row<2;row++)for(let i=0;i<12;i++)rect((i-5.5)*.86,s.finish+row*.58,.86,.58,(i+row)%2?'#fff5dc':'#202939')}
  else if(temple){for(let z=Math.floor((base-11)/2)*2;z<base+12;z+=2){for(let x=-8;x<=8;x+=2)rect(x,z,2,2,(x+z)%4?'#567d75':'#678a7b');for(let x of [-8.2,8.2])object(x,z,.9,1.8,'#63885e')}for(let g of s.gates){if(Math.abs(g.z-base)>12)continue;rect(0,g.z,16,.5,g.open?'#7fe0a3':'#645044');for(let j of [-1,1]){rect(j*3,g.z+2.2,1.9,1.5,(j<0?g.left:g.right)?'#b8f46a':palette[j<0?0:1]);text('●',X(j*3),Z(g.z+2.2),scale*.65)}}for(let it of s.items)if(it.on&&Math.abs(it.z-base)<12){const y=Z(it.z)-(reduceMotion.matches?0:Math.sin(now/250)*3);diamond(ctx,X(it.x),y,scale*.32,scale*.44,'#ffbf55');diamond(ctx,X(it.x),y-scale*.09,scale*.17,scale*.22,'#fff2b6')}}
  else if(m==='sumo'){circle(0,.55,s.radius+.26,'#281c40');circle(0,.27,s.radius+.22,'#a74660');circle(0,0,s.radius+.22,'#ffd395');circle(0,0,s.radius,'#e88f71');circle(0,0,s.radius*.75,'#ffb884');ring(0,0,s.radius*.76,'#fff1b6',2);ring(0,0,.7,'#ffe0a6',2)}
- else{ground(0,0,16.45,12.4,m==='control'?'#393668':m==='soccer'?'#319d73':m==='volley'?'#64cae5':m==='paint'?'#684939':'#ce986c',light);
+ else{ground(0,0,16.45,12.4,m==='control'?'#847456':m==='soccer'?'#319d73':m==='volley'?'#64cae5':m==='paint'?'#684939':'#ce986c',light);
  if(m==='soccer'){for(let i=0;i<8;i++)rect(-7+i*2,0,2,12,i%2?'#369f72':'#40ad7c');rect(0,0,.08,12,'#eef5d9');ctx.strokeStyle='#f0f9df';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(X(0),Z(0),1.7*scale,1.7*sy,0,0,7);ctx.stroke();for(let j of [-1,1]){rect(j*8,0,.8,3.5,'#eef4fa');rect(j*8,0,.5,3.1,'#93aebc')}}
  if(m==='volley'){rect(0,0,.13,12,'#effaff');ring(0,0,1.5,'#effaff',2);for(let j of [-1,1]){rect(j*7.9,0,.36,11,'#effaff');rect(j*5,0,.08,11,'#effaff77')}}
  if(m==='paint')for(let i=0;i<s.grid.length;i++){
@@ -363,10 +385,25 @@ function arenaDraw(){let s=state;if(!s||!isArena(s.mode)||!ctx)return;let W=inne
   rect(x,z-.27,.61,.075,'#fff5d057');rect(x,z+.19,.5,.07,'#29213b33');
  }
  if(m==='control'){
-  line(ctx,'#746db0',Math.max(1,scale*.06),s.bases.map(b=>[X(b.x),Z(b.z)]));
+  for(let row=0;row<8;row++)for(let col=0;col<10;col++){
+   const x=(col-4.5)*1.6,z=(row-3.5)*1.5;
+   rect(x,z,1.56,1.45,['#a79973','#9c8c65','#938361'][(row*7+col*11)%3],'#655b46');
+   line(ctx,'#d0bf8a66',1,[[X(x-.66),Z(z-.57)],[X(x+.65),Z(z-.57)]]);
+   if((row+3*col)%5===0)line(ctx,'#6c604b',1,[[X(x-.55),Z(z-.54)],[X(x-.16),Z(z-.13)],[X(x-.29),Z(z+.15)],[X(x+.12),Z(z+.53)]]);
+  }
+  for(const side of [-1,1]){
+   for(let j=0;j<6;j++)object(-7+j*2.8,side*6.56,2.45,.6,j%2?'#868371':'#aaa38a');
+   for(const x of [-7.35,7.35]){
+    rect(x,side*5.42,.85,.48,'#454232');
+    for(let j=0;j<3;j++)rect(x-.26+j*.26,side*5.42,.12,.43,'#e3bd67');
+   }
+  }
+  line(ctx,'#665d43',Math.max(1,scale*.06),s.bases.map(b=>[X(b.x),Z(b.z)]));
+  for(const x of [-6.4,6.4])rect(x,0,.55,3.1,'#69715e','#d2c697');
   s.bases.forEach((b,i)=>{
-   const c=b.owner<0?'#ffda85':palette[b.owner],r=1.45,px=X(b.x),py=Z(b.z);
-   circle(b.x,b.z+.14,r,'#211e49');circle(b.x,b.z,r,'#4f487f');ring(b.x,b.z,r,c,2);
+   const c=b.owner<0?'#ffe2a0':palette[b.owner],r=1.45,px=X(b.x),py=Z(b.z);
+   circle(b.x,b.z+.16,r,'#494735');circle(b.x,b.z,r,'#5d6251');circle(b.x,b.z,r*.73,'#343e32');
+   ring(b.x,b.z,r,c,2);ring(b.x,b.z,r*.73,'#e2d6a03d',1);
    const progress=Math.abs(b.progress);
    if(progress>0){
     ctx.beginPath();ctx.ellipse(px,py,r*scale*.92,r*sy*.92,0,-Math.PI/2,-Math.PI/2+Math.PI*2*progress);
@@ -399,6 +436,9 @@ function arenaDraw(){let s=state;if(!s||!isArena(s.mode)||!ctx)return;let W=inne
   formula(ctx,xx,yy,u*.95,steer,i);
  }else if(m==='volley'){
   dot(ctx,xx,yy,u*.56,'#253651');dot(ctx,xx,yy-u*.11,u*.48,c);dot(ctx,xx,yy-u*.15,u*.26,'#fff8e3');
+ }else if(m==='control'){
+  if(q.boost>0&&!reduceMotion.matches)circle(x-Math.cos(ang)*.55,z-Math.sin(ang)*.55,.32,'#ead6a45c');
+  operator(ctx,xx,yy,u*1.26,i,phase,clamp((q.vx||0)*.018,-.18,.18));
  }else stick(ctx,xx,yy-(v.y||0)*u*.55,u*1.24,i,phase,track?steer:clamp((q.vx||0)*.021,-.15,.15));
  const label=i===slot?'SIZ':practice?'BOT':'DO‘ST', badgeY=yy-u*(m==='rally'?1.35:1.83)-(v.y||0)*u*.55;
  const badgeW=Math.max(35,u*1.32);tile(ctx,xx-badgeW/2,badgeY-8,badgeW,16,7,'#161e37e8');
